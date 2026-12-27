@@ -1,0 +1,39 @@
+
+name: Build CART3R OS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential git python3 bc \
+            cpio rsync wget unzip
+
+      - name: Build CART3R OS
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Package OS
+        run: |
+          mkdir -p dist
+          cp buildroot/output/images/bzImage dist/
+          cp buildroot/output/images/rootfs.cpio dist/
+          cd dist
+          zip CART3R-OS-x86_64.zip bzImage rootfs.cpio
+
+      - name: Upload OS
+        uses: actions/upload-artifact@v4
+        with:
+          name: CART3R-OS
+          path: dist/CART3R-OS-x86_64.zip
