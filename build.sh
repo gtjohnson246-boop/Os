@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 HERE="$PWD"
 BR="$HERE/buildroot"
 if [ ! -d "$BR/.git" ]; then
-  git clone --depth 1 --branch 2023.02.12 https://github.com/buildroot/buildroot.git "$BR"
+  git clone --depth 1 --branch 2025.02.12 https://gitlab.com/buildroot.org/buildroot.git "$BR"
 fi
 make -C "$BR" qemu_x86_64_defconfig
 # Override the default kernel and root filesystem settings.
