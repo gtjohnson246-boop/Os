@@ -1,0 +1,8 @@
+#!/bin/sh
+case "${1:-menu}" in
+ menu|help) printf '%s\n' 'CART3R OS COMMAND CENTER' 'cart3r status  - kernel and uptime' 'cart3r info    - system identity' 'cart3r clear   - clear terminal' 'exit           - leave shell' ;;
+ status) uname -a; uptime ;;
+ info) printf 'CART3R OS v0.1\n'; uname -m ;;
+ clear) clear ;;
+ *) echo 'Unknown command. Run cart3r help.'; exit 1 ;;
+esac
