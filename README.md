@@ -1,1 +1,4 @@
-# Os
+# CART3R OS v0.1
+A minimal Linux OS starter for x86_64 QEMU. Uses Buildroot and Linux 4.9.337, a kernel series used by some Android Oreo devices. Not Android, not an Android ROM, and not a device-specific kernel. This old kernel is unsupported; use only in an isolated VM, not for internet-facing or sensitive work.
+
+On a Linux host install git, Python 3, GNU make, gcc, g++, bc, cpio, rsync, unzip, wget, and qemu-system-x86 (package names vary). Buildroot may require additional host packages; follow its dependency messages. Run `./build.sh` (downloads source and builds, needs internet and disk space), then `./run.sh`. Exit QEMU with Ctrl-A then X. At the login prompt use root (default Buildroot configuration, no password). If no prompt appears press Enter. Type `cart3r help` for commands. Build has not been tested in this environment. For actual phones, the exact model, vendor kernel sources, device tree and bootloader support are needed; this x86_64 image cannot be flashed to a phone.
