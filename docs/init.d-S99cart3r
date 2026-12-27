@@ -1,0 +1,5 @@
+#!/bin/sh
+case "$1" in
+ start) echo 'CART3R OS  |  v0.1  |  Linux 4.9' ;;
+ stop) ;;
+esac
